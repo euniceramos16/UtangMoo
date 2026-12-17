@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>UtangMoo</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Changa One -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="./media/iconn.png">
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    (function () {
+      emailjs.init({
+        publicKey: "6kcpS3Q6h8mUv1kDK",
+      });
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+
+    <h1 class="site-title">
+      UtangM<span class="coin-logo">
+        <img src="./media/iconn.png" alt="O">
+      </span><span class="last-o">O</span>
+    </h1>
+
+    <h4 style="font-size: clamp(14px, 4vw, 25px);">
+      Listahan para sa mga MANGUNGUTANG!!!
+    </h4>
+
+    <br>
+
+    <p id="aboutButton">ⓘ</p>
+
+  </header>
+
+  <!-- ABOUT SECTION: OUTSIDE HEADER -->
+  <div id="aboutSection">
+
+    <button id="closeAbout" type="button" aria-label="Close About section">
+      &times;
+    </button>
+
+    <h3>ABOUT</h3>
+
+    <h4 class="aboutHeading">Notice:</h4>
+
+    <p class="aboutText">
+      This website does not collect, store, or transmit any personal data to any server or third party.
+
+      All information inputted or recorded here is stored locally in your browser and remains entirely on your
+      device. The data is only visible and accessible to you, and you may delete it at any time using the provided
+      options.
+
+      This site is built with privacy and transparency in mind, in accordance with the principles of
+
+      <i>
+        <a href="https://privacy.gov.ph/data-privacy-act/">
+          the Data Privacy Act of 2012 (RA 10173).
+        </a>
+      </i>
+    </p>
+
+    <h4 class="aboutHeading">Problem Description:</h4>
+
+    <p class="aboutText">
+      Small-scale creditors—such as sari-sari store owners, market vendors, and individual lenders—often rely on manual, handwritten records to track customer debts, payments, and remaining balances, which can lead to disorganization and computation errors. UtangMoo addresses this by providing a centralized, web-based digital debt management system that simplifies recording individual and multiple debt entries, monitors transaction histories, updates remaining balances, and automatically generates valid installment payment plans based on a borrower’s total unpaid debt and user-specified installment amounts.
+    </p>
+
+    <h4 class="aboutHeading">Explanation:</h4>
+
+    <p class="aboutText">
+      UtangMoo computes accumulated balances and generates repayment plans using two Discrete Structures concepts: Recursive Definition and Combinations. To calculate a borrower's total debt, the system recursively adds each unpaid debt record to the sum of the previous records until no records remain, ensuring balances update automatically as debts are added or paid. For the Installment Plan Generator, the system repeatedly subtracts available user-specified installment amounts from the remaining debt until the balance reaches zero within the maximum number of payments, allowing repeated installment amounts while ensuring rearranged payment orders are not counted as duplicate combinations.
+    </p>
+
+    <div>
+      <h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main">
+
+    <!-- ADD NEW UTANG -->
+    <fieldset>
+
+      <legend>
+        <b>Add New Utang</b>
+      </legend>
+
+      <form id="debtForm">
+
+        <label for="namer">Name</label>
+        <input type="text" name="name" id="namer" required>
+
+        <label for="contactNumber">Contact Number</label>
+        <input type="text" name="contactNumber" id="contactNumber" required>
+
+        <label for="amount">Utang (Peso/Php)</label>
+        <input type="number" name="amount" id="amount" min="0.01" step="0.01" required>
+
+        <label for="date">Date</label>
+        <input type="date" name="date" id="date" required>
+
+        <label for="description">Description</label>
+        <textarea name="description" id="description"></textarea>
+
+        <button id="addDebt" type="button">Add Debt</button>
+        <button id="clear" type="button">Clear</button>
+
+      </form>
+    </fieldset>
+
+    <!-- INSTALLMENT PLAN GENERATOR -->
+    <fieldset id="installmentGenerator">
+
+      <legend>
+        <b>Installment Plan Generator</b>
+      </legend>
+
+      <p>
+        Generate different combinations of installment amounts that add up to a borrower's accumulated debt.
+        The order of the payments does not matter.
+      </p>
+
+      <label for="installmentBorrower">Select Borrower</label>
+
+      <select id="installmentBorrower">
+        <option value="">No borrowers available</option>
+      </select>
+
+      <p>
+        <b>Outstanding Debt:</b>
+        <span id="installmentDebt">₱0.00</span>
+      </p>
+
+      <label for="installmentAmounts">Available Installment Amounts (₱)</label>
+
+      <input
+        type="text"
+        id="installmentAmounts"
+        value="100, 200, 300, 400, 500"
+        placeholder="Example: 100, 200, 300"
+      >
+
+      <small>Separate each amount with a comma.</small>
+
+      <label for="maxInstallments">Maximum Number of Installments</label>
+
+      <select id="maxInstallments">
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="8">8</option>
+        <option value="10">10</option>
+      </select>
+
+      <button type="button" id="generateInstallments">
+        Generate Plans
+      </button>
+
+      <p id="installmentMessage" aria-live="polite"></p>
+
+      <div id="installmentResults"></div>
+
+      <p id="selectedPlanMessage" aria-live="polite"></p>
+
+    </fieldset>
+
+    <!-- TOTAL DEBT AND BORROWING RECORDS -->
+    <fieldset>
+
+      <legend>
+        <i>
+          <b>
+            Total Debt:
+            <span id="totalDebt">₱0.00</span>
+          </b>
+        </i>
+      </legend>
+
+      <button id="deleteData" type="button">
+        All Paid
+      </button>
+
+      <div id="loggers">
+        <!-- JavaScript displays borrowing records here -->
+      </div>
+
+    </fieldset>
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>

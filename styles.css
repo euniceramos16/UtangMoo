@@ -1,0 +1,599 @@
+
+* {
+  margin-bottom: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.logField {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logField h5 {
+  margin-top: 0;
+}
+
+main {
+  margin-bottom: 10em;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100vw;
+}
+
+.nyf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  left: 0;
+  top: 0;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+}
+
+.nyf div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-block: 100vh;
+  padding-inline: 20vw;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nyf img {
+  width: 60vmin;
+}
+
+.loggers {
+  padding-top: 10px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+#header {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 130px;
+  margin: 0 auto;
+  padding: 5px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 1000;
+}
+
+#header::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      rgba(15, 15, 15, 0.75),
+      rgba(15, 15, 15, 0.75)
+    ),
+    url("./media/2.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* UTANGMOO TITLE */
+
+#header h1 {
+  display: flex !important;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: 'Changa One', sans-serif;
+  color: #ffec4e;
+  font-size: clamp(45px, 10vw, 110px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+
+  margin: 10px 0 0 !important;
+  top: auto;
+  text-align: center;
+}
+
+/* COIN LOGO */
+
+.coin-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  transform: translateY(5px);
+}
+
+.coin-logo img {
+  display: inline-block;
+  height: 0.85em;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 1;
+  vertical-align: -0.12em;
+}
+
+/* LAST LETTER O */
+
+.last-o {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+/* HEADER SUBTITLE */
+
+#header h4 {
+  font-family: 'Changa One', sans-serif;
+  color: #ffec4e;
+  font-weight: 700;
+
+  font-size: clamp(12px, 2vw, 20px);
+  line-height: 1.2;
+  letter-spacing: clamp(0.02em, 0.5vw, 0.07em);
+
+  position: relative;
+  top: auto;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 8px;
+
+  text-align: center;
+  white-space: normal;
+
+  margin: 5px auto 0;
+}
+
+/* =========================
+   BODY BACKGROUND
+========================= */
+
+body {
+  background-color: #0a0a0a;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* =========================
+   FONTS
+========================= */
+
+fieldset,
+legend,
+label,
+input,
+textarea,
+button {
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+}
+
+/* =========================
+   ABOUT BUTTON
+========================= */
+
+#aboutButton {
+  cursor: pointer;
+  font-size: 2em;
+  width: fit-content;
+  height: fit-content;
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  padding-inline: 10px;
+  user-select: none;
+  z-index: 1001;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+#aboutSection {
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 50vw;
+  max-width: 500px;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: black;
+  color: white;
+
+  text-align: justify;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  border-right: solid white 5px;
+
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+
+  z-index: 99999;
+}
+
+#aboutSection.active {
+  transform: translateX(0);
+}
+
+/* ABOUT SECTION HEADINGS */
+
+#aboutSection .aboutHeading {
+  font-family: inherit;
+  font-size: 80px;
+  line-height: 1;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* ABOUT SECTION TEXT */
+
+#aboutSection .aboutText {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: justify;
+  margin: 0 0 20px 0;
+}
+
+#aboutSection > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 29px;
+  padding-bottom: 50px;
+}
+
+/* CLOSE ABOUT BUTTON */
+
+#closeAbout {
+  position: sticky;
+  top: 0;
+  float: right;
+
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+
+  background: transparent;
+  color: inherit;
+  border: none;
+
+  padding: 5px 12px;
+  margin: 0;
+  cursor: pointer;
+}
+
+#closeAbout:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: none;
+}
+
+/* =========================
+   PAID VERIFICATION
+========================= */
+
+#paidVerify > div {
+  background: rgba(255, 255, 255, 0);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#paidVerify > div > div {
+  width: fit-content;
+  border: solid 5px black;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+#paidVerify > div > div > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* =========================
+   DESKTOP LAYOUT
+========================= */
+
+@media only screen and (min-width: 1024px) {
+
+  body {
+    display: flex;
+    flex-direction: row;
+    overflow-x: hidden;
+  }
+
+  main {
+    width: 100vw;
+    position: sticky;
+    right: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    padding: 2em;
+    gap: 1em;
+  }
+
+  main > fieldset {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* ADD NEW UTANG */
+  main > fieldset:first-child {
+    flex: 1;
+  }
+
+  /* INSTALLMENT PLAN GENERATOR */
+  #installmentGenerator {
+    flex: 0.7;
+  }
+
+  /* TOTAL DEBT */
+  main > fieldset:last-child {
+    flex: 1;
+  }
+
+  #loggers > fieldset {
+    flex-direction: row;
+  }
+
+  #aboutButton {
+    font-size: 2em;
+  }
+}
+
+/* =========================
+   TABLET LAYOUT
+========================= */
+
+@media (min-width: 601px) and (max-width: 1023px) {
+
+  #header h1 {
+    font-size: clamp(70px, 14vw, 140px);
+  }
+
+  #aboutSection {
+    width: 70vw;
+    max-width: none;
+  }
+}
+
+/* =========================
+   MOBILE LAYOUT
+========================= */
+
+@media only screen and (max-width: 600px) {
+
+  #header {
+    min-height: 110px;
+    padding: 10px 8px;
+  }
+
+  #header h1 {
+    font-size: clamp(40px, 12vw, 70px);
+    letter-spacing: 0;
+  }
+
+  .coin-logo img {
+    height: 0.85em;
+  }
+
+  .feedbackFieldset {
+    font-size: 1.1dvh;
+  }
+
+  #aboutSection {
+    width: 90vw;
+    max-width: none;
+  }
+}
+
+/* =========================
+   COLOR SCHEME
+========================= */
+
+@media (prefers-color-scheme: dark) {
+  #aboutSection {
+    background-color: #212121;
+    color: white;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  #aboutSection {
+    background-color: white;
+    color: black;
+  }
+}
+
+/* =========================
+   INSTALLMENT GENERATOR
+========================= */
+
+#installmentGenerator {
+  min-width: 0;
+}
+
+#installmentGenerator p {
+  line-height: 1.4;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#installmentGenerator small {
+  display: block;
+  opacity: 0.75;
+  margin-top: 0.25rem;
+}
+
+#installmentGenerator input,
+#installmentGenerator select {
+  width: 100%;
+}
+
+#installmentResults {
+  margin-top: 0.75rem;
+}
+
+.installment-plan {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.installment-plan:hover {
+  transform: scale(1.02);
+}
+
+.installment-plan.selected {
+  border: 2px solid #269B70;
+}
+
+.installment-plan p {
+  margin: 0.35rem 0;
+}
+
+.installment-payments {
+  overflow-wrap: anywhere;
+}
+
+.selected-plan {
+  border-left: 4px solid #269B70;
+  padding: 8px;
+  margin-top: 8px;
+}
+
+.selected-plan h6 {
+  margin-top: 0;
+}
+
+#selectedPlanMessage {
+  font-weight: bold;
+}
+
+/* =========================
+   FINAL BACKGROUND SETTINGS
+========================= */
+
+html,
+body {
+  background-color: #0c0c0c !important;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: none !important;
+}
+
+/* GIF BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("./media/bg.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+}
+
+/* DOTS BACKGROUND */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+/* =========================
+   GLASSMORPHISM SECTIONS
+========================= */
+
+main > fieldset {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
